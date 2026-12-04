@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskPulse | Project Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">TP</span><span>TaskPulse</span></div>
+    <nav>
+      <a class="active" href="#">Dashboard</a>
+      <a href="/health" target="_blank">Health Check</a>
+      <a href="/metrics" target="_blank">Metrics</a>
+      <a href="/api/tasks" target="_blank">API</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="env"><span class="dot"></span> Running on Kubernetes</div>
+      <small>v{{ version }}</small>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h1>Project Dashboard</h1>
+        <p class="muted">Track DevOps lab tasks across the CI/CD pipeline</p>
+      </div>
+      <div class="pod-chip" title="The pod that served this page">Pod: <strong>{{ pod }}</strong></div>
+    </header>
+
+    <section class="stats">
+      <div class="card stat"><span class="muted">Total Tasks</span><strong id="stat-total">0</strong></div>
+      <div class="card stat"><span class="muted">Open</span><strong id="stat-open" class="c-amber">0</strong></div>
+      <div class="card stat"><span class="muted">Completed</span><strong id="stat-done" class="c-green">0</strong></div>
+      <div class="card stat"><span class="muted">Progress</span><strong id="stat-pct" class="c-blue">0%</strong>
+        <div class="bar"><div id="bar-fill"></div></div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Tasks</h2></div>
+      <form id="task-form" class="task-form">
+        <input id="title" type="text" placeholder="Add a new task..." maxlength="80" required>
+        <select id="priority">
+          <option>High</option><option selected>Medium</option><option>Low</option>
+        </select>
+        <button type="submit" class="btn">Add Task</button>
+      </form>
+      <table>
+        <thead><tr><th>Task</th><th>Priority</th><th>Status</th><th class="right">Actions</th></tr></thead>
+        <tbody id="task-body"></tbody>
+      </table>
+      <p id="empty" class="muted center" hidden>No tasks yet. Add your first one above.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

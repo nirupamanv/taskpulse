@@ -1,0 +1,25 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskpulse-alerts
+  namespace: devops-lab
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: taskpulse.rules
+      rules:
+        - alert: TaskPulseDown
+          expr: absent(up{job="taskpulse"} == 1)
+          for: 1m
+          labels: { severity: critical }
+          annotations:
+            summary: "TaskPulse has no healthy targets"
+        - alert: TaskPulseHighErrorRate
+          expr: |
+            sum(rate(taskpulse_http_requests_total{status=~"5.."}[2m]))
+              / sum(rate(taskpulse_http_requests_total[2m])) > 0.05
+          for: 2m
+          labels: { severity: warning }
+          annotations:
+            summary: "More than 5% of TaskPulse requests are failing"

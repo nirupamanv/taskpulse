@@ -1,0 +1,19 @@
+# Tells Prometheus (installed via kube-prometheus-stack, release name "monitoring")
+# to scrape /metrics from every pod behind the taskpulse Service.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: taskpulse
+  namespace: devops-lab
+  labels:
+    release: monitoring        # must match the Helm release name
+spec:
+  selector:
+    matchLabels:
+      app: taskpulse
+  namespaceSelector:
+    matchNames: [devops-lab]
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
