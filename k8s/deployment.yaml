@@ -22,8 +22,8 @@ spec:
     spec:
       containers:
         - name: taskpulse
-          # CHANGE: replace YOUR_DOCKERHUB_USERNAME with your Docker Hub username
-          image: YOUR_DOCKERHUB_USERNAME/taskpulse:latest
+        
+          image: image: nirupamanv/taskpulse:latest
           imagePullPolicy: Always
           ports:
             - name: http
